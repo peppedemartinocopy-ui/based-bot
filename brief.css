@@ -1,0 +1,37 @@
+/* Stile del brief: palette e font da design-brief.md (nero + un solo giallo). Colori con significato: giallo = data/bottoni/questa settimana, rosso = in ritardo/urgente, verde = fatto, grigio = un giorno. */
+:root{--pitch:#0D0D0D;--void:#060606;--card:#161616;--line:#262626;--yellow:#F5C518;--yellow-h:#FFD233;--on-yellow:#0D0D0D;--on-dark:#EDEDED;--muted:#A8A8A8;--red:#FF6B5E;--green:#4ADE80;
+--display:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Inter Tight',system-ui,sans-serif;--mono:ui-monospace,Consolas,monospace;--hair:.8px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--pitch);color:var(--on-dark);font:16px/1.45 var(--body);letter-spacing:.01em}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#141414 0%,#0A0A0A 55%,#060606 100%);padding:28px 16px 0;min-height:340px}
+.hero .pixels{position:absolute;inset:auto 0 0 0;height:62%;width:100%;pointer-events:none;opacity:.9;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
+.hero .in{position:relative;z-index:2;max-width:600px;margin:0 auto;padding-bottom:40px}
+.w{max-width:600px;margin:0 auto;padding:0 16px 40px}
+.m{font:12px var(--mono);color:var(--muted)}
+h1{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:clamp(38px,9vw,52px);line-height:1.02;color:#fff;margin:10px 0}
+h1 span{display:block;font-weight:800;color:var(--yellow)}
+.hero p{color:var(--on-dark);max-width:520px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.nums div{background:rgba(22,22,22,.9);border:var(--hair) solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.nums b{display:block;font:800 22px var(--display);letter-spacing:-.04em;color:#fff}.nums b.r{color:var(--red)}.nums b.y{color:var(--yellow)}
+.nums span{font-size:11px;color:var(--muted)}
+.l{font:700 11px var(--body);letter-spacing:.14em;color:var(--muted);margin:28px 0 8px;text-transform:uppercase}.l b{color:#fff;margin-left:4px}
+.c{background:var(--card);border:var(--hair) solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.c b.t{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+.c.hi{background:var(--yellow);border-color:var(--yellow);color:var(--on-yellow)}.c.hi .m{color:rgba(13,13,13,.7)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2 .c{margin:0}
+button{min-height:44px;padding:0 16px;border-radius:5px;border:var(--hair) solid rgba(255,255,255,.35);background:transparent;color:#fff;font:500 15px var(--body);margin:8px 8px 0 0;cursor:pointer;transition:transform .15s,background-color .15s}
+button:hover{transform:translateY(-1px);background:rgba(255,255,255,.06)}
+button.on,button.p{background:var(--yellow);color:var(--on-yellow);border-color:var(--yellow);font-weight:700}
+.pill{display:inline-block;font-size:11px;border-radius:999px;padding:1px 9px;border:var(--hair) solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#fff;margin-left:6px}
+.pill.r{color:var(--red);border-color:rgba(255,107,94,.4)}
+.date{color:var(--yellow)}.late{color:var(--red)}.ok{color:var(--green)}
+.band{border-left:3px solid}.A{border-color:var(--red)}.B{border-color:var(--yellow)}.C{border-color:#666}.D{border-color:#fff}
+.badge{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:700 12px var(--body);margin-right:8px;background:#fff;color:#0D0D0D}.A .badge{background:var(--red)}.B .badge{background:var(--yellow)}
+.task{margin-top:12px;padding-top:12px;border-top:var(--hair) solid var(--line)}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:var(--on-yellow);font:800 12px var(--display);margin-right:8px}
+.chip{display:inline-block;border-radius:999px;padding:4px 12px;border:var(--hair) solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);font-size:13px;margin:4px 4px 0 0}.chip.x{border-color:var(--yellow);color:var(--yellow);background:transparent}
+.ans{position:sticky;bottom:0;background:rgba(13,13,13,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:var(--hair) solid var(--line);border-radius:16px;padding:12px;margin-top:24px}
+.foot{background:var(--void);border-top:var(--hair) solid var(--line);padding:18px 16px;text-align:center;font-size:13px;color:var(--muted)}
+@media(max-width:480px){.g2{grid-template-columns:1fr}.nums b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
